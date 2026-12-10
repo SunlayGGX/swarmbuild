@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swarmbuild — distributed C/C++ compilation for MSVC</title>
+<meta name="description" content="Swarmbuild spreads your Visual C++ compiles over the machines of a small build farm, like Incredibuild: MSBuild and CMake/Ninja, helpers without Visual Studio, live build monitor.">
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f5f4f2; --panel: #ffffff; --line: #e6e2dd; --text: #1b1714; --muted: #645c55;
+    --accent: #e8590c; --accent-hover: #cc4d09; --blue: #3b82f6; --green: #22a35a; --yellow: #e0a800; --red: #d9363e;
+    --shadow: 0 20px 60px rgba(27, 23, 20, .12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12100f; --panel: #1b1816; --line: #2c2724; --text: #eeeae6; --muted: #a59d96;
+      --accent: #ff7a2e; --accent-hover: #ff8f4f; --shadow: 0 20px 60px rgba(0, 0, 0, .5);
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header { display: flex; align-items: center; gap: 12px; padding: 22px 0; }
+  header img { width: 34px; height: 34px; }
+  header b { font-size: 18px; }
+  header .spacer { flex: 1; }
+  header a { color: var(--muted); text-decoration: none; font-weight: 600; }
+  header a:hover { color: var(--text); }
+  .hero { text-align: center; padding: 56px 0 40px; }
+  h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.1; margin: 0 0 16px; letter-spacing: -.02em; }
+  .lead { font-size: 19px; color: var(--muted); max-width: 680px; margin: 0 auto 32px; }
+  .cta { display: inline-flex; flex-direction: column; align-items: center; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 12px; background: var(--accent); color: #fff;
+         font-weight: 600; font-size: 17px; text-decoration: none; transition: background .15s, transform .15s; }
+  .btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+  .btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 50%, transparent); outline-offset: 3px; }
+  .meta { font-size: 14px; color: var(--muted); }
+  .shot { display: block; width: 100%; height: auto; margin: 48px auto 0; border-radius: 14px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+  h2 { font-size: 26px; margin: 80px 0 24px; text-align: center; letter-spacing: -.01em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin: 0 4px 0 8px; vertical-align: 0; }
+  ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  ol.steps li { counter-increment: s; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px 18px 66px; position: relative; color: var(--muted); }
+  ol.steps li::before { content: counter(s); position: absolute; left: 20px; top: 17px; width: 30px; height: 30px; border-radius: 50%; background: var(--accent);
+                        color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 15px; }
+  ol.steps b { color: var(--text); }
+  pre { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; overflow-x: auto; font: 14px/1.6 "Cascadia Code", Consolas, monospace; }
+  code { font-family: "Cascadia Code", Consolas, monospace; font-size: .92em; }
+  footer { margin: 80px 0 40px; text-align: center; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="icon.png" alt="">
+    <b>Swarmbuild</b>
+    <span class="spacer"></span>
+    <a href="#how">How it works</a>
+    <a href="#use">Use</a>
+    <a href="https://github.com/SunlayGGX/swarmbuild">GitHub</a>
+  </header>
+
+  <section class="hero">
+    <h1>Your C++ build, compiled by the whole office</h1>
+    <p class="lead">Swarmbuild spreads Visual C++ compiles over the machines of a small build farm, in the spirit of Incredibuild:
+      your build runs as usual, the translation units are compiled on helpers, the objects come back for the link.</p>
+    <div class="cta">
+      <a class="btn" id="download" href="https://github.com/SunlayGGX/swarmbuild/releases/latest">Download for Windows</a>
+      <span class="meta" id="version">Windows 10/11 x64 · MSVC (Visual Studio 2017 to 2026) · free and open source (MIT)</span>
+    </div>
+    <img class="shot" src="screenshot.png" alt="Swarmbuild monitor: one lane per compile slot of each helper, one bar per compiled file" width="1084" height="710">
+  </section>
+
+  <h2 id="how">How it works</h2>
+  <div class="grid">
+    <div class="card"><h3>Preprocess here, compile there</h3><p>Each source is preprocessed on your machine (a fraction of the compile time) and the self-contained result goes to the helper with the most free slots.</p></div>
+    <div class="card"><h3>Helpers need no Visual Studio</h3><p>The first job uploads your exact <code>cl.exe</code> toolchain to the helper, which caches it. Every machine compiles with the same compiler as yours.</p></div>
+    <div class="card"><h3>MSBuild and CMake/Ninja</h3><p><code>swarmbuild build MyGame.sln</code> for Visual Studio solutions, or set <code>swarmbuild</code> as the CMake compiler launcher.</p></div>
+    <div class="card"><h3>Build monitor</h3><p>A timeline with one lane per slot:<span class="dot" style="background:var(--blue)"></span>compiling<span class="dot" style="background:var(--green)"></span>done<span class="dot" style="background:var(--yellow)"></span>warnings<span class="dot" style="background:var(--red)"></span>errors.</p></div>
+    <div class="card"><h3>Safe fallbacks</h3><p>A helper that goes away costs nothing: its job is compiled locally. Precompiled headers and modules stay local. Errors show your own file paths.</p></div>
+    <div class="card"><h3>Signed jobs</h3><p>Helpers only run jobs authenticated with the farm key (HMAC-SHA256, fresh nonces on both sides). Run them on a trusted network: traffic is not encrypted.</p></div>
+  </div>
+
+  <h2 id="use">Set up a farm</h2>
+  <ol class="steps">
+    <li><b>Developer machine:</b> run the installer, setup type <i>Developer machine</i>. Leave the farm key empty: a new farm is created. In the monitor, <i>Copy farm key</i>.</li>
+    <li><b>Every helper:</b> run the installer, setup type <i>Helper only</i>, paste the farm key. The helper runs as a Windows service (or at sign-in, your choice) and opens TCP port 31800.</li>
+    <li><b>Add the helpers</b> in the monitor (<i>Add helper…</i>) or with <code>swarmbuild agents add &lt;name&gt;</code>, then build.</li>
+  </ol>
+<pre>swarmbuild build MyGame.sln /p:Configuration=Release /p:Platform=x64
+
+cmake -G Ninja -DCMAKE_CXX_COMPILER_LAUNCHER=swarmbuild ..
+ninja -j 24</pre>
+
+  <footer>Swarmbuild is MIT licensed · <a href="https://github.com/SunlayGGX/swarmbuild">source</a> · <a href="https://github.com/SunlayGGX/swarmbuild/releases">releases</a> · <a href="latest.json">update feed</a></footer>
+</div>
+<script>
+  // The button points at the exact installer of the latest version (same feed as the app's Check for updates).
+  fetch('latest.json', { cache: 'no-store' }).then(r => r.json()).then(feed => {
+    if (feed.url && feed.url.startsWith('https://github.com/SunlayGGX/swarmbuild/')) document.getElementById('download').href = feed.url;
+    document.getElementById('version').textContent = `Version ${feed.version} · Windows 10/11 x64 · MSVC (Visual Studio 2017 to 2026) · MIT`;
+  }).catch(() => {});
+</script>
+</body>
+</html>

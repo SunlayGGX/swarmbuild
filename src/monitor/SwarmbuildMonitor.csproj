@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- GUI-subsystem launcher of the monitor/tray (no console window); the code lives in swarmbuild.exe. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>SwarmbuildMonitor</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\swarmbuild\swarmbuild.csproj" />
+  </ItemGroup>
+</Project>

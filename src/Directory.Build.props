@@ -1,0 +1,14 @@
+<Project>
+  <!-- The one place the version lives: build.ps1 passes it to the installer, the apps read it from their assembly. -->
+  <PropertyGroup>
+    <Version>0.1.0</Version>
+    <Product>Swarmbuild</Product>
+    <Company>SunlayGGX</Company>
+    <Copyright>Copyright (c) 2026 SunlayGGX, MIT License</Copyright>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>12</LangVersion>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <ApplicationIcon>$(MSBuildThisFileDirectory)..\assets\swarmbuild.ico</ApplicationIcon>
+    <ApplicationManifest>$(MSBuildThisFileDirectory)swarmbuild\app.manifest</ApplicationManifest>
+  </PropertyGroup>
+</Project>

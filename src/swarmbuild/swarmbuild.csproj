@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- .NET Framework 4.8 ships with every Windows 10/11: helpers need no runtime install. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>swarmbuild</AssemblyName>
+    <RootNamespace>Swarmbuild</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.ServiceProcess" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web.Extensions" />
+    <EmbeddedResource Include="..\..\assets\swarmbuild.ico" LogicalName="swarmbuild.ico" />
+  </ItemGroup>
+  <!-- MSBuild stand-in: the same program named cl.exe (MSBuild's tracker names its logs after the tool). -->
+  <Target Name="ClStandIn" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath);$(TargetPath).config" DestinationFiles="$(OutDir)msbuild\cl.exe;$(OutDir)msbuild\cl.exe.config" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

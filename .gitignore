@@ -1,0 +1,7 @@
+out/
+bin/
+obj/
+*.user
+.vs/
+demo/build*/
+demo/x64/

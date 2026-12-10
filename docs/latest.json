@@ -1,0 +1,5 @@
+{
+  "version": "0.1.0",
+  "url": "https://github.com/SunlayGGX/swarmbuild/releases/download/v0.1.0/SwarmbuildSetup-0.1.0.exe",
+  "notes": "First release: MSBuild and CMake/Ninja, Windows service helpers, build monitor."
+}
