@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
-  "url": "https://github.com/SunlayGGX/swarmbuild/releases/download/v0.1.0/SwarmbuildSetup-0.1.0.exe",
-  "notes": "First release: MSBuild and CMake/Ninja, Windows service helpers, build monitor."
+  "version": "0.2.0",
+  "url": "https://github.com/SunlayGGX/swarmbuild/releases/download/v0.2.0/SwarmbuildSetup-0.2.0.exe",
+  "notes": "Install for me only (no admin) for developer machines; fixes a hang when the coordinator starts on demand."
 }
