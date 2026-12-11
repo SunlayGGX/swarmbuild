@@ -82,13 +82,13 @@ function Send-LabKey([string]$VMName, [int]$KeyCode) {
     Invoke-CimMethod -InputObject (Get-LabDevice $VMName Msvm_Keyboard) -MethodName TypeKey -Arguments @{ KeyCode = $KeyCode } | Out-Null
 }
 
-function Start-LabProgram([string]$VMName, [string]$Exe, [string]$Arguments = '', [switch]$Wait, [int]$TimeoutSeconds = 600) {
-    # On the guest desktop (auto signed-in User), elevated, through an interactive scheduled task.
+function Start-LabProgram([string]$VMName, [string]$Exe, [string]$Arguments = '', [switch]$Wait, [int]$TimeoutSeconds = 600, [switch]$Limited) {
+    # On the guest desktop (auto signed-in User), through an interactive scheduled task: elevated, or not with -Limited.
     Invoke-LabGuest $VMName {
-        param($exe, $arguments, $wait, $timeout)
+        param($exe, $arguments, $wait, $timeout, $limited)
         $name = 'SWARMLAB_' + [IO.Path]::GetFileNameWithoutExtension($exe)
         $action = if ($arguments) { New-ScheduledTaskAction -Execute $exe -Argument $arguments } else { New-ScheduledTaskAction -Execute $exe }
-        $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive -RunLevel Highest
+        $principal = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive -RunLevel $(if ($limited) { 'Limited' } else { 'Highest' })
         $settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit (New-TimeSpan -Hours 4) -MultipleInstances Parallel
         Register-ScheduledTask -TaskName $name -Action $action -Principal $principal -Settings $settings -Force | Out-Null
         Start-ScheduledTask -TaskName $name
@@ -98,7 +98,7 @@ function Start-LabProgram([string]$VMName, [string]$Exe, [string]$Arguments = ''
             while ((Get-ScheduledTask -TaskName $name).State -eq 'Running' -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 300 }
             (Get-ScheduledTaskInfo -TaskName $name).LastTaskResult
         }
-    } @($Exe, $Arguments, [bool]$Wait, $TimeoutSeconds)
+    } @($Exe, $Arguments, [bool]$Wait, $TimeoutSeconds, [bool]$Limited)
 }
 
 function Copy-LabFolder([string]$VMName, [string]$HostPath, [string]$GuestPath) {

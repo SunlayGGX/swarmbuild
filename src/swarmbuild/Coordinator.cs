@@ -329,9 +329,11 @@ namespace Swarmbuild
                     try { return Sb.Connect("127.0.0.1", Sb.CoordinatorPort, 500); }
                     catch (Exception e) when (e is SocketException || e is TimeoutException) { }
                     var monitor = Path.Combine(Sb.InstallDir, "SwarmbuildMonitor.exe");
+                    // Shell execute: the long-lived coordinator must not inherit our handles, or it keeps the caller's
+                    // output pipe open and MSBuild / scripts reading our output wait until it exits.
                     var psi = File.Exists(monitor)
-                        ? new ProcessStartInfo(monitor, "--tray") { UseShellExecute = false }
-                        : new ProcessStartInfo(Path.Combine(Sb.InstallDir, "swarmbuild.exe"), "coordinator") { UseShellExecute = false, CreateNoWindow = true };
+                        ? new ProcessStartInfo(monitor, "--tray") { UseShellExecute = true }
+                        : new ProcessStartInfo(Path.Combine(Sb.InstallDir, "swarmbuild.exe"), "coordinator") { UseShellExecute = true, WindowStyle = ProcessWindowStyle.Hidden };
                     Process.Start(psi)?.Dispose();
                     for (int i = 0; i < 40; i++)
                     {

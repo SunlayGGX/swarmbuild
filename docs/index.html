@@ -89,8 +89,8 @@
 
   <h2 id="use">Set up a farm</h2>
   <ol class="steps">
-    <li><b>Developer machine:</b> run the installer, setup type <i>Developer machine</i>. Leave the farm key empty: a new farm is created. In the monitor, <i>Copy farm key</i>.</li>
-    <li><b>Every helper:</b> run the installer, setup type <i>Helper only</i>, paste the farm key. The helper runs as a Windows service (or at sign-in, your choice) and opens TCP port 31800.</li>
+    <li><b>Developer machine:</b> run the installer, for all users or just for you (no admin needed), setup type <i>Developer machine</i>. Leave the farm key empty: a new farm is created. In the monitor, <i>Copy farm key</i>.</li>
+    <li><b>Every helper:</b> run the installer for all users, setup type <i>Helper only</i>, paste the farm key. The helper runs as a Windows service (or at sign-in, your choice) and opens TCP port 31800.</li>
     <li><b>Add the helpers</b> in the monitor (<i>Add helper…</i>) or with <code>swarmbuild agents add &lt;name&gt;</code>, then build.</li>
   </ol>
 <pre>swarmbuild build MyGame.sln /p:Configuration=Release /p:Platform=x64

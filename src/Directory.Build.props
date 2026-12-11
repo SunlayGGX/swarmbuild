@@ -1,7 +1,7 @@
 <Project>
   <!-- The one place the version lives: build.ps1 passes it to the installer, the apps read it from their assembly. -->
   <PropertyGroup>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <Product>Swarmbuild</Product>
     <Company>SunlayGGX</Company>
     <Copyright>Copyright (c) 2026 SunlayGGX, MIT License</Copyright>

@@ -35,7 +35,14 @@ developer machine                                         helpers (Windows servi
 
 ## Install
 
-Download the installer from the [website](https://sunlayggx.github.io/swarmbuild/) and pick a setup type:
+Download the installer from the [website](https://sunlayggx.github.io/swarmbuild/). It first asks for the install mode:
+
+* **For all users** (admin): `C:\Program Files\Swarmbuild`, every role below.
+* **For me only** (no admin): `%LOCALAPPDATA%\Programs\Swarmbuild`, your Start menu, your `PATH` and sign-in, your own
+  farm key. Developer machine only: a helper needs admin for its firewall rule and service. To change the mode later,
+  uninstall first (Setup reuses the mode of an existing install).
+
+Then pick a setup type:
 
 * **Developer machine**: compiler wrapper, coordinator and monitor (optionally started at sign-in, added to `PATH`).
 * **Helper only**: the agent, as a Windows service (LocalService account, starts with Windows) or at sign-in.
@@ -46,6 +53,7 @@ Uninstall from *Settings > Apps* (or *Programs and Features*): service, firewall
 caches are removed. *Check for updates* in the monitor reads [latest.json](https://sunlayggx.github.io/swarmbuild/latest.json).
 
 Silent helper install: `SwarmbuildSetup-x.y.z.exe /VERYSILENT /SUPPRESSMSGBOXES /COMPONENTS=agent /TASKS=agentservice /FARMKEY=<key>`
+Silent developer install for the current user, no admin: `SwarmbuildSetup-x.y.z.exe /VERYSILENT /CURRENTUSER /FARMKEY=<key>`
 
 ## Use
 
@@ -75,7 +83,8 @@ Compiles that cannot be distributed run locally, unchanged: precompiled headers 
   tampering). Traffic is **not encrypted**: preprocessed sources travel in clear over your LAN.
 * A helper runs the compiler a farm member uploads: anyone with the farm key can run code on the helpers as
   `LocalService`. Treat the key like a password and keep helpers on a trusted network.
-* The key lives in `%ProgramData%\Swarmbuild\farm.key` (written by the installer; readable by local users).
+* The key lives in `%ProgramData%\Swarmbuild\farm.key` (written by the installer; readable by local users), or for a
+  "for me only" install in `%LOCALAPPDATA%\Swarmbuild\farm.key`, which wins for that account.
 
 ## Lab: the Hyper-V test farm
 

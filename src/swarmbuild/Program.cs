@@ -25,7 +25,8 @@ Farm:
 Machine:
   swarmbuild agent [--port N] [--slots N] run a helper in this console (the installer can run it as a service)
   swarmbuild coordinator                  run the scheduler without the monitor window
-  swarmbuild key [--generate]             print this machine's farm key (--generate: create one, admin)
+  swarmbuild key [--generate [--user]]    print the farm key (--generate: create one for the machine, admin,
+                                          or with --user for this account only)
   swarmbuild selftest | version";
 
         [STAThread]
@@ -119,10 +120,11 @@ Machine:
         {
             if (args.Contains("--generate"))
             {
-                if (File.Exists(Sb.KeyPath)) { Console.WriteLine("A farm key already exists: " + Sb.KeyPath); return 0; }
-                Directory.CreateDirectory(Sb.MachineDir);
-                File.WriteAllText(Sb.KeyPath, Sb.NewKey());
-                Console.WriteLine("New farm key written to " + Sb.KeyPath);
+                var path = args.Contains("--user") ? Sb.UserKeyPath : Sb.MachineKeyPath;
+                if (File.Exists(path)) { Console.WriteLine("A farm key already exists: " + path); return 0; }
+                Directory.CreateDirectory(Path.GetDirectoryName(path));
+                File.WriteAllText(path, Sb.NewKey());
+                Console.WriteLine("New farm key written to " + path);
                 return 0;
             }
             Console.WriteLine(File.ReadAllText(Sb.KeyPath).Trim());

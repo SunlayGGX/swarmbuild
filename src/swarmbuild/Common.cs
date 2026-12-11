@@ -22,9 +22,12 @@ namespace Swarmbuild
 
         /// <summary>Machine-wide data: the farm key, written by the installer (readable by local users, writable by admins).</summary>
         public static string MachineDir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "Swarmbuild");
-        public static string KeyPath => Path.Combine(MachineDir, "farm.key");
+        public static string MachineKeyPath => Path.Combine(MachineDir, "farm.key");
         /// <summary>Per-account data: toolchain cache, logs, coordinator settings (LocalService has its own profile).</summary>
         public static string UserDir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Swarmbuild");
+        /// <summary>Farm key of a "for me only" install; it wins over the machine key for this account.</summary>
+        public static string UserKeyPath => Path.Combine(UserDir, "farm.key");
+        public static string KeyPath => File.Exists(UserKeyPath) ? UserKeyPath : MachineKeyPath;
         /// <summary>Folder of the running exe: the install folder, or its msbuild\ subfolder for the cl.exe stand-in.</summary>
         public static string SelfDir => Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
         public static bool IsClStandIn => string.Equals(Path.GetFileName(Assembly.GetExecutingAssembly().Location), "cl.exe", StringComparison.OrdinalIgnoreCase);
@@ -32,10 +35,11 @@ namespace Swarmbuild
 
         public static byte[] LoadKey()
         {
-            if (!File.Exists(KeyPath))
-                throw new InvalidOperationException($"No farm key at {KeyPath}. Run 'swarmbuild key --generate' (admin) or reinstall.");
-            var text = File.ReadAllText(KeyPath).Trim();
-            if (text.Length < 16) throw new InvalidOperationException($"The farm key in {KeyPath} is shorter than 16 characters.");
+            var path = KeyPath;
+            if (!File.Exists(path))
+                throw new InvalidOperationException($"No farm key at {UserKeyPath} or {MachineKeyPath}. Run 'swarmbuild key --generate' or reinstall.");
+            var text = File.ReadAllText(path).Trim();
+            if (text.Length < 16) throw new InvalidOperationException($"The farm key in {path} is shorter than 16 characters.");
             return Encoding.UTF8.GetBytes(text);
         }
 
